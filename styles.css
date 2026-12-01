@@ -357,3 +357,61 @@ tr:nth-child(even) {
         max-width: 100px;
     }
 }
+
+/* PRINT SEARCH RESULTS */
+
+.print-only {
+    display: none;
+}
+
+@media print {
+
+    body * {
+        visibility: hidden;
+    }
+
+    #searchResults,
+    #searchResults * {
+        visibility: visible;
+    }
+
+    #searchResults {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        margin: 0;
+        padding: 20px;
+        background: white;
+        color: black;
+        box-sizing: border-box;
+    }
+
+    #searchResults .no-print {
+        display: none !important;
+    }
+
+    #searchResults .print-only {
+        display: block !important;
+        text-align: center;
+        font-weight: bold;
+    }
+
+    #searchResults h3 {
+        text-align: center;
+        color: black;
+    }
+
+    .search-result {
+        border: 1px solid #999;
+        padding: 12px;
+        margin-bottom: 15px;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .search-result img {
+        max-width: 150px;
+        max-height: 150px;
+    }
+}
