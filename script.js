@@ -666,8 +666,10 @@ submitItemReport({
 });
 
 
+
 // =================================
 // SEARCH LOST AND FOUND ITEMS
+// WITH PRINT FUNCTION
 // =================================
 
 const searchForm = document.getElementById("searchForm");
@@ -739,14 +741,29 @@ if (searchForm) {
             searchResults.replaceChildren();
 
             const heading = document.createElement("h3");
-            heading.textContent = "Search Results";
+            heading.textContent = "KUJ Lost & Found Search Results";
 
             searchResults.appendChild(heading);
 
             if (matches.length === 0) {
+
                 searchResults.append("No matching items found.");
+
                 return;
             }
+
+            const printInfo = document.createElement("p");
+            printInfo.className = "print-only";
+            printInfo.textContent =
+                "Kampala University - Jinja Campus";
+
+            searchResults.appendChild(printInfo);
+
+            const count = document.createElement("p");
+            count.textContent =
+                matches.length + " matching item(s) found.";
+
+            searchResults.appendChild(count);
 
             matches.forEach(function(item) {
 
@@ -766,12 +783,18 @@ if (searchForm) {
                     card.appendChild(image);
                 }
 
+                const reportDate =
+                    item.reportType === "Lost"
+                    ? item.dateLost
+                    : item.dateFound;
+
                 const details = [
                     ["Item Name", item.itemName],
                     ["Report Type", item.reportType],
                     ["Category", item.category],
                     ["Description", item.description],
                     ["Location", item.location],
+                    ["Date", reportDate],
                     ["Status", item.status]
                 ];
 
@@ -789,6 +812,20 @@ if (searchForm) {
                 searchResults.appendChild(card);
             });
 
+            // CREATE PRINT BUTTON
+
+            const printButton = document.createElement("button");
+
+            printButton.type = "button";
+            printButton.className = "no-print";
+            printButton.textContent = "🖨️ Print Search Results";
+
+            printButton.addEventListener("click", function() {
+                window.print();
+            });
+
+            searchResults.appendChild(printButton);
+
         } catch (error) {
 
             console.error("Search error:", error);
@@ -798,3 +835,4 @@ if (searchForm) {
         }
     });
 }
+
