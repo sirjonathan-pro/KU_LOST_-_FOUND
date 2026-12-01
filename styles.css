@@ -317,3 +317,43 @@ tr:nth-child(even) {
     margin-top: 20px;
     color: darkgreen;
 }
+@media print {
+
+    body {
+        background: white !important;
+        color: black !important;
+        font-size: 12pt;
+    }
+
+    header,
+    nav,
+    button,
+    .no-print {
+        display: none !important;
+    }
+
+    main {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th, td {
+        border: 1px solid black;
+        padding: 8px;
+        text-align: left;
+    }
+
+    h1, h2, h3 {
+        color: black !important;
+    }
+
+    img {
+        max-width: 100px;
+    }
+}
